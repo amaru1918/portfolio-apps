@@ -127,6 +127,13 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b
           xcrun simctl install "$UDID" "$APP_PATH"
 
+          # Прогрев: после первой загрузки симулятор показывает системные уведомления
+          # (например, «Ready for Apple Intelligence») — пусть пройдут до снимков.
+          xcrun simctl launch "$UDID" "$BUNDLE_ID" -demoScreen 1
+          sleep 25
+          xcrun simctl terminate "$UDID" "$BUNDLE_ID" || true
+          sleep 2
+
           OUT="$RUNNER_TEMP/screenshots"
           mkdir -p "$OUT"
           for N in 1 2 3 4 5; do
@@ -135,7 +142,10 @@ jobs:
               --cellularMode active --cellularBars 4 \
               --batteryState charged --batteryLevel 100
             xcrun simctl launch --terminate-running-process "$UDID" "$BUNDLE_ID" -demoScreen "$N"
-            if [[ "$N" == 1 ]]; then sleep 10; else sleep 6; fi
+            sleep 8
+            if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "UIKitApplication:$BUNDLE_ID"; then
+              echo "::warning::Экран $N: приложение не запущено (упало при запуске?)"
+            fi
             xcrun simctl io booted screenshot "$OUT/$APP-$N.png"
           done
           ls -l "$OUT"

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Podpora — Flashcards</title>
+<style>
+  :root {
+    --bg: #f1f0f8;
+    --card: #ffffff;
+    --ink: #1b1a2e;
+    --soft: #585770;
+    --accent: #3e3bb8;
+    --line: #dddcec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0b15;
+      --card: #1a1a2b;
+      --ink: #eeedf8;
+      --soft: #a6a5bd;
+      --accent: #9c99ff;
+      --line: #2b2b42;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 56px; }
+  nav { display: flex; gap: 10px; margin-bottom: 24px; }
+  nav a {
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+    border-radius: 999px;
+    padding: 4px 14px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 24px 12px;
+    margin-bottom: 24px;
+  }
+  h1 { font: 700 1.7em/1.2 "New York", Georgia, "Times New Roman", serif; margin: 0 0 4px; }
+  h2 { font-size: 1.1em; margin: 22px 0 6px; color: var(--accent); }
+  section a { color: var(--accent); font-weight: 600; }
+  p, li { margin: 0 0 12px; }
+  .lead { color: var(--soft); margin-bottom: 16px; }
+  code { font: 0.95em ui-monospace, Menlo, Consolas, monospace; background: var(--bg); padding: 1px 6px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="#en" lang="en">English</a>
+    <a href="#cs" lang="cs">Čeština</a>
+  </nav>
+
+  <section id="en" lang="en">
+    <h1>Flashcards Support</h1>
+    <p class="lead">Need help or have an idea? Email <a href="mailto:amaru1918@gmail.com?subject=Flashcards%20app">amaru1918@gmail.com</a>. Please include your iPhone model and iOS version.</p>
+
+    <h2>How do I add many words at once?</h2>
+    <p>Open a deck, tap <b>…</b> → <b>Import Words</b> and paste one card per line: <code>gato — cat</code>. A tab or <code>=</code> works too. Words that are already in the deck are skipped.</p>
+
+    <h2>How does review work?</h2>
+    <p>The app uses the Leitner system with five boxes. When you tap <b>Know</b>, the card moves up one box; when you tap <b>Don’t Know</b>, it goes back to box 1. Boxes 1–5 come back after 1, 2, 4, 8 and 16 days, so you only see the cards that are due.</p>
+
+    <h2>A word is not pronounced or sounds wrong</h2>
+    <p>Pronunciation uses the voices built into iOS. Check that the deck has the right language (deck → <b>…</b> → <b>Edit Deck</b>). You can download better voices in Settings → Accessibility → Spoken Content → Voices. If you hear nothing, check the volume.</p>
+
+    <h2>Can I start a card over?</h2>
+    <p>Yes. Tap the card in the deck and choose <b>Start Over</b>. It returns to box 1 and appears in the next review.</p>
+
+    <h2>Is my data synced or backed up?</h2>
+    <p>Your decks are stored only on this iPhone. They are included in your usual iPhone backup if backups are turned on. See the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
+
+  <section id="cs" lang="cs">
+    <h1>Podpora aplikace Kartičky</h1>
+    <p class="lead">Potřebujete pomoc nebo máte nápad? Napište na <a href="mailto:amaru1918@gmail.com?subject=Flashcards%20app">amaru1918@gmail.com</a>. Uveďte prosím model iPhonu a verzi iOS.</p>
+
+    <h2>Jak přidat hodně slov najednou?</h2>
+    <p>Otevřete balíček, klepněte na <b>…</b> → <b>Importovat slova</b> a vložte jednu kartičku na řádek: <code>gato — cat</code>. Funguje i tabulátor nebo <code>=</code>. Slova, která už v balíčku jsou, se přeskočí.</p>
+
+    <h2>Jak funguje opakování?</h2>
+    <p>Aplikace používá Leitnerův systém s pěti krabičkami. Když klepnete na <b>Vím</b>, kartička postoupí o krabičku výš; když klepnete na <b>Nevím</b>, vrátí se do krabičky 1. Krabičky 1–5 se vracejí po 1, 2, 4, 8 a 16 dnech, takže vidíte jen kartičky, které je čas zopakovat.</p>
+
+    <h2>Slovo se nevysloví nebo zní špatně</h2>
+    <p>Výslovnost používá hlasy, které jsou součástí iOS. Zkontrolujte, že má balíček správný jazyk (balíček → <b>…</b> → <b>Upravit balíček</b>). Kvalitnější hlasy stáhnete v Nastavení → Zpřístupnění → Předčítaný obsah → Hlasy. Pokud nic neslyšíte, zkontrolujte hlasitost.</p>
+
+    <h2>Můžu kartičku začít učit znovu?</h2>
+    <p>Ano. Klepněte na kartičku v balíčku a zvolte <b>Začít znovu</b>. Vrátí se do krabičky 1 a objeví se při příštím opakování.</p>
+
+    <h2>Synchronizují se nebo zálohují moje data?</h2>
+    <p>Balíčky jsou uložené jen v tomto iPhonu. Pokud máte zapnuté zálohování, jsou součástí běžné zálohy iPhonu. Viz <a href="privacy.html#cs">zásady ochrany soukromí</a>.</p>
+  </section>
+</main>
+</body>
+</html>
