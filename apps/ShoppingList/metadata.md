@@ -63,7 +63,10 @@ Soukromí na prvním místě: seznamy zůstávají ve vašem iPhonu. Žádný ú
 ## App Privacy
 
 - Data Not Collected.
-- Privacy Policy URL: the hosted `privacy.html` (Firebase).
+- Privacy Policy URL: https://amaru1918.github.io/portfolio-apps/shoppinglist/privacy.html
+- Support URL: https://amaru1918.github.io/portfolio-apps/shoppinglist/support.html
+- Contact email: amaru1918@gmail.com
+- Hosted copies live in `docs/shoppinglist/` (GitHub Pages, branch `main`, folder `/docs`). Edit `apps/ShoppingList/*.html`, then copy them there.
 
 ## Age rating questionnaire → 4+
 
