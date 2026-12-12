@@ -86,6 +86,7 @@ struct SubscriptionEditor: View {
                             .font(.money(.body))
                             .foregroundStyle(Color.softText)
                     }
+                    .alignmentGuide(.listRowSeparatorLeading) { _ in 0 }
                     .accessibilityElement(children: .combine)
                     .accessibilityLabel(Text("Price"))
                     Picker("Currency", selection: $currencyCode) {
@@ -113,12 +114,6 @@ struct SubscriptionEditor: View {
                     Text("Paid Every")
                 } footer: {
                     Text("Later payments are counted from this date.")
-                }
-
-                Section {
-                    ColorChoice(selection: $colorIndex)
-                } header: {
-                    Text("Color")
                 }
 
                 Section {
@@ -158,6 +153,12 @@ struct SubscriptionEditor: View {
                     } else {
                         Text("A notification comes at 10:00 before each payment and before the free trial ends.")
                     }
+                }
+
+                Section {
+                    ColorChoice(selection: $colorIndex)
+                } header: {
+                    Text("Color")
                 }
             }
             .scrollContentBackground(.hidden)

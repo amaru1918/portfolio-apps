@@ -56,7 +56,7 @@ enum DemoData {
             Subscription(name: "Photo Editor", price: 4.99, currencyCode: "EUR", period: .month,
                          nextBilling: day(27), colorIndex: 4, createdAt: day(-45)),
             Subscription(name: "Password Manager", price: 35.88, currencyCode: "EUR", period: .year,
-                         nextBilling: day(47), colorIndex: 3, reminderDays: 3, createdAt: day(-500)),
+                         nextBilling: day(47), colorIndex: 7, reminderDays: 3, createdAt: day(-500)),
         ]
         for item in items {
             context.insert(item)

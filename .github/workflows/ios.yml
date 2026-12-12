@@ -146,7 +146,21 @@ jobs:
             if ! xcrun simctl spawn "$UDID" launchctl list | grep -q "UIKitApplication:$BUNDLE_ID"; then
               echo "::warning::Экран $N: приложение не запущено (упало при запуске?)"
             fi
-            xcrun simctl io booted screenshot "$OUT/$APP-$N.png"
+            # Системный баннер (например, «Ready for Apple Intelligence») держится ~5 с.
+            # Снимаем, пока два кадра с разницей 8 с не совпадут: тогда баннера на снимке нет.
+            PREV="$RUNNER_TEMP/frame-prev.png"
+            SHOT="$OUT/$APP-$N.png"
+            xcrun simctl io booted screenshot "$PREV" > /dev/null
+            STABLE=0
+            for TRY in 1 2 3 4 5; do
+              sleep 8
+              xcrun simctl io booted screenshot "$SHOT" > /dev/null
+              if cmp -s "$PREV" "$SHOT"; then STABLE=1; break; fi
+              cp "$SHOT" "$PREV"
+            done
+            if [[ "$STABLE" != 1 ]]; then
+              echo "::warning::Экран $N: кадры не совпали за 5 попыток — проверь снимок"
+            fi
           done
           ls -l "$OUT"
 
