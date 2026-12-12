@@ -11,6 +11,8 @@ extension Color {
     static let pageBackground = Color(light: 0xF1F0F8, dark: 0x0B0B15)
     static let cardBackground = Color(light: 0xFFFFFF, dark: 0x1A1A2B)
     static let softInk = Color(light: 0x585770, dark: 0xA6A5BD)
+    /// Text on filled buttons: white on the light theme, near-black on the bright dark-theme colors.
+    static let onAccent = Color(light: 0xFFFFFF, dark: 0x0B0B15)
 
     init(light: UInt32, dark: UInt32) {
         self.init(uiColor: UIColor { traits in

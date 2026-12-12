@@ -32,6 +32,7 @@ struct DeckDetailView: View {
                     Text("Add words one by one or paste a whole list in the format “word — translation”.")
                 } actions: {
                     Button("Add Card") { cardEditor = .new }
+                        .foregroundStyle(Color.onAccent)
                         .buttonStyle(.borderedProminent)
                     Button("Import Words") { showImport = true }
                 }
@@ -221,6 +222,7 @@ struct StudyBar: View {
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 4)
+                .foregroundStyle(Color.onAccent)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color.ink)

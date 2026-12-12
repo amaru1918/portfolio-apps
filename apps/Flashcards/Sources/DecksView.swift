@@ -91,6 +91,7 @@ struct DecksView: View {
                     Button("New Deck") {
                         editorTarget = .new
                     }
+                    .foregroundStyle(Color.onAccent)
                     .buttonStyle(.borderedProminent)
                 }
             }

@@ -196,6 +196,7 @@ struct StudyView: View {
                 Label("Show Translation", systemImage: "arrow.left.arrow.right")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(Color.onAccent)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color.ink)
@@ -213,6 +214,7 @@ struct StudyView: View {
             Label(title, systemImage: systemImage)
                 .font(.headline)
                 .frame(maxWidth: .infinity, minHeight: 44)
+                .foregroundStyle(Color.onAccent)
         }
         .buttonStyle(.borderedProminent)
         .tint(color)
@@ -291,6 +293,7 @@ struct StudyView: View {
                 Text("Done")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(Color.onAccent)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color.ink)
@@ -311,6 +314,7 @@ struct StudyView: View {
                 Text("Done")
                     .font(.headline)
                     .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(Color.onAccent)
             }
             .buttonStyle(.borderedProminent)
             .tint(Color.ink)
