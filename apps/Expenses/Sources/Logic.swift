@@ -112,11 +112,20 @@ enum Breakdown {
         let total = sums.values.reduce(Decimal(0), +)
         guard total > 0 else { return [] }
         let totalValue = total.doubleValue
-        return order.enumerated()
-            .map { (index: $0.offset, key: $0.element, amount: sums[$0.element] ?? 0) }
-            .filter { $0.amount > 0 }
-            .sorted { $0.amount != $1.amount ? $0.amount > $1.amount : $0.index < $1.index }
-            .map { Share(key: $0.key, amount: $0.amount, fraction: $0.amount.doubleValue / totalValue) }
+        var entries: [(index: Int, key: Key, amount: Decimal)] = []
+        for (index, key) in order.enumerated() {
+            let amount: Decimal = sums[key] ?? 0
+            if amount > 0 {
+                entries.append((index: index, key: key, amount: amount))
+            }
+        }
+        entries.sort { a, b in
+            if a.amount != b.amount { return a.amount > b.amount }
+            return a.index < b.index
+        }
+        return entries.map { entry in
+            Share(key: entry.key, amount: entry.amount, fraction: entry.amount.doubleValue / totalValue)
+        }
     }
 
     /// Whole percents that add up to exactly 100 (largest remainder method).
@@ -280,7 +289,10 @@ enum CSV {
         let separator = delimiter(for: locale)
         var lines = [header.map { field($0, separator: separator) }.joined(separator: separator)]
         let sorted = rows.enumerated()
-            .sorted { $0.element.date != $1.element.date ? $0.element.date < $1.element.date : $0.offset < $1.offset }
+            .sorted { a, b in
+                if a.element.date != b.element.date { return a.element.date < b.element.date }
+                return a.offset < b.offset
+            }
             .map(\.element)
         for row in sorted {
             let parts = calendar.dateComponents([.year, .month, .day], from: row.date)
